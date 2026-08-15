@@ -68,7 +68,7 @@ export default function CategorySection({
               src={
                 hero.featuredImage
 		? mediaUrl(hero.featuredImage.filePath)
-		: null
+		: undefined
               }
               alt={hero.title}
               className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
@@ -124,7 +124,7 @@ export default function CategorySection({
                   src={
                     article.featuredImage
 			? mediaUrl(article.featuredImage.filePath)
-			: null
+			: undefined
                   }
                   alt={article.title}
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
