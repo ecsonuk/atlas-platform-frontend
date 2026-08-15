@@ -9,7 +9,7 @@ const MEDIA_BASE_URL = API_URL.replace(
 
 export function mediaUrl(filePath?: string | null) {
   if (!filePath) {
-    return null;
+    return undefined;
   }
 
   return `${MEDIA_BASE_URL}/${filePath.replace(/^\/+/, "")}`;
