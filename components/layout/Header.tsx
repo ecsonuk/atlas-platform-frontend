@@ -2,18 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
 
-const menus = [
-  "Technology",
-  "AI",
-  "Mobile",
-  "Gaming",
-  "Reviews",
-  "Business",
-  "Telecom",
-  "Buying Guides",
-  "Cyber Security",
-];
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+}
+
 
 const interests = [
   "Technology",
@@ -24,6 +20,23 @@ const interests = [
 ];
 
 export default function Header() {
+  const [menus, setMenus] = useState<Category[]>([]);
+
+  useEffect(() => {
+    async function loadCategories() {
+      try {
+        const response = await api<{
+          data: Category[];
+        }>("/categories");
+
+        setMenus(response.data ?? []);
+      } catch (error) {
+        console.error("Failed to load categories:", error);
+      }
+    }
+
+    loadCategories();
+  }, []);
   const [showSubscribe, setShowSubscribe] =
     useState(false);
 
@@ -173,21 +186,19 @@ export default function Header() {
 
         <div className="border-b border-slate-200 bg-white">
 
-	<nav className="mx-auto flex max-w-[1450px] items-center justify-start gap-7 overflow-x-auto px-6 py-3 lg:justify-center">
+<nav className="mx-auto flex max-w-[1450px] flex-wrap items-center justify-center gap-x-7 gap-y-3 px-6 py-3">
 
-            {menus.map((menu) => (
+{menus.map((menu) => (
 
-              <Link
-                key={menu}
-                href={`/category/${menu
-                  .toLowerCase()
-                  .replace(/\s+/g, "-")}`}
-                className="whitespace-nowrap text-sm font-bold text-slate-700 transition hover:text-blue-600"
-              >
-                {menu}
-              </Link>
+  <Link
+    key={menu.id}
+    href={`/category/${menu.slug}`}
+    className="whitespace-nowrap text-sm font-bold text-slate-700 transition hover:text-blue-600"
+  >
+    {menu.name}
+  </Link>
 
-            ))}
+))}
 
           </nav>
 
