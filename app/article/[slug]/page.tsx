@@ -302,6 +302,60 @@ const relatedArticles = Array.isArray(
 
       )}
 
+      {/* WHERE TO BUY */}
+
+      {article.affiliateLinks?.length > 0 && (
+        <section className="mx-auto max-w-[1200px] px-6 pb-4">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+            <div className="mb-6">
+              <h2 className="text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
+                Where to Buy
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Compare prices from our affiliate partners.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {article.affiliateLinks.map((link: any) => (
+                <div
+                  key={link.id}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                >
+                  <div>
+                    <p className="text-lg font-bold text-slate-950">
+                      {link.brandName}
+                    </p>
+
+                    {link.network?.name && (
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+                        {link.network.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <a
+                    href={link.trackingUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-slate-950 px-4 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
+                  >
+                    Check Price
+                    <span className="ml-2">→</span>
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 text-xs leading-5 text-slate-500">
+              Affiliate disclosure: We may earn a commission from qualifying
+              purchases made through these links.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* ARTICLE CONTENT */}
 
       <div className="mx-auto grid max-w-[1200px] gap-12 px-6 pb-20 lg:grid-cols-[1fr_280px]">
