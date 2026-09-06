@@ -127,6 +127,9 @@ const relatedArticles = Array.isArray(
 	? mediaUrl(article.featuredImage.filePath)
         : null;
 
+  const primaryAffiliateUrl =
+    article.affiliateLinks?.[0]?.trackingUrl ?? null;
+
   return (
     <main className="bg-white">
 
@@ -153,9 +156,20 @@ const relatedArticles = Array.isArray(
               {article.category?.name ?? "News"}
             </span>
 
-            <h1 className="mt-5 max-w-5xl text-4xl font-black leading-tight tracking-tight text-slate-950 md:text-5xl lg:text-6xl">
-              {article.title}
-            </h1>
+            {primaryAffiliateUrl ? (
+              <a
+                href={primaryAffiliateUrl}
+                className="group mt-5 block max-w-5xl cursor-pointer"
+              >
+                <h1 className="text-4xl font-black leading-tight tracking-tight text-slate-950 transition group-hover:text-blue-700 md:text-5xl lg:text-6xl">
+                  {article.title}
+                </h1>
+              </a>
+            ) : (
+              <h1 className="mt-5 max-w-5xl text-4xl font-black leading-tight tracking-tight text-slate-950 md:text-5xl lg:text-6xl">
+                {article.title}
+              </h1>
+            )}
 
             <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-600 md:text-xl">
               {article.excerpt}
@@ -263,11 +277,24 @@ const relatedArticles = Array.isArray(
 
           <div className="overflow-hidden rounded-2xl bg-slate-100">
 
-            <img
-              src={heroImage}
-              alt={article.title}
-		className="h-[260px] w-full object-cover sm:h-[360px] md:h-[560px]"
-            />
+            {primaryAffiliateUrl ? (
+              <a
+                href={primaryAffiliateUrl}
+                className="group block cursor-pointer"
+              >
+                <img
+                  src={heroImage}
+                  alt={article.title}
+                  className="h-[260px] w-full object-cover transition duration-300 group-hover:scale-[1.01] sm:h-[360px] md:h-[560px]"
+                />
+              </a>
+            ) : (
+              <img
+                src={heroImage}
+                alt={article.title}
+                className="h-[260px] w-full object-cover sm:h-[360px] md:h-[560px]"
+              />
+            )}
 
           </div>
 
