@@ -5,6 +5,7 @@ import "./globals.css";
 
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,6 +69,7 @@ return (
     className={`${geistSans.variable} ${geistMono.variable}`}
   >
     <body className="bg-slate-50 text-slate-900 antialiased">
+      <GoogleAnalytics />
 
       <Header />
 
